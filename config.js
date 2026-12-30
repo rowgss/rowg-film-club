@@ -3,6 +3,6 @@
 // Paste your free Supabase project URL and public anon key here to let
 // followers worldwide post ratings, reviews, and recommendations together.
 window.ROWG_PUBLIC_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://pfpbveniqphszivszxzf.supabase.co',
+  supabaseAnonKey: 'sb_publishable_4YzlNCXqaPTRTHwmS3ghEg_cNZ16g9g'
 };
