@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6B1D2F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Film Club" />
+  <title>Row G Film Club — Ratings, Reviews &amp; Recommendations</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="club.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Public Community Header (zero links to private workspace) -->
+  <header class="pub-header">
+    <div class="pub-header-inner">
+      <div class="pub-brand">
+        <svg class="monogram" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+          <path d="M2 10V2h8M34 2h8v8M42 26v8h-8M10 34H2v-8" stroke="#6B1D2F" stroke-width="1.3"/>
+          <rect x="6" y="6" width="32" height="24" stroke="rgba(28,21,23,0.18)" stroke-width="0.9"/>
+          <text x="22" y="23.5" text-anchor="middle" fill="#1C1517" font-family="Playfair Display, Georgia, serif" font-weight="600" font-size="14">G</text>
+        </svg>
+        <div>
+          <h1 id="pubBrandTitle">Row G <em>Film Club</em></h1>
+          <p class="pub-sub">Sydney &amp; Simone &middot; Community Diary</p>
+        </div>
+      </div>
+
+      <nav class="pub-social-links" aria-label="Follow Row G">
+        <a id="linkTikTok" href="https://www.tiktok.com/@sydney.simone7" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a id="linkIG" href="https://www.instagram.com/rowg.ss/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a id="linkLbSydney" href="https://letterboxd.com/sydneyami/" target="_blank" rel="noopener noreferrer" class="lb-link">Sydney &nearr;</a>
+        <a id="linkLbSimone" href="https://letterboxd.com/Sisiapple/" target="_blank" rel="noopener noreferrer" class="lb-link">Simone &nearr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pub-main">
+    <!-- Hero: Site Bio + Pinned Prompt + Movie of the Week -->
+    <section class="pub-hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Community Screening Room</div>
+        <h2 id="pubHeadline">Watch, rate, and talk film <em>with us.</em></h2>
+        <p id="pubBio" class="hero-bio">
+          Our shared movie club diary hosted by Sydney (psychology) and Simone (film). Log what you watched, leave honest ratings, and recommend films for upcoming episodes.
+        </p>
+
+        <div class="prompt-banner">
+          <span class="prompt-label">This Week’s Prompt</span>
+          <p id="pubPrompt">What film stayed with you longest after the credits rolled — and why?</p>
+        </div>
+      </div>
+
+      <aside id="pubMotwCard" class="motw-card">
+        <div class="motw-head-row">
+          <div class="eyebrow">Movie Club &middot; This Week</div>
+          <span id="motwStatusPill" class="motw-status-pill">Now Watching</span>
+        </div>
+        <h3 id="motwTitle">The Holdovers</h3>
+        <p id="motwMeta" class="small muted">2023 &middot; Dir. Alexander Payne</p>
+        <p id="motwNote" class="motw-note">Watch along with us before Saturday’s debrief.</p>
+        <div id="motwReviewsBox" class="motw-reviews-box hidden"></div>
+        <button type="button" id="reviewMotwBtn" class="btn btn-primary btn-sm">Review This Film</button>
+      </aside>
+    </section>
+
+    <!-- Sydney & Simone's Featured Letterboxd Reviews -->
+    <section class="hosts-section">
+      <div class="section-row">
+        <div>
+          <div class="eyebrow">From Our Letterboxd</div>
+          <h3>Sydney &amp; Simone’s Featured Logs</h3>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="refreshHostLogsBtn" class="btn btn-ghost btn-sm">Refresh Logs</button>
+          <a id="hostsLbSydneyBtn" href="https://letterboxd.com/sydneyami/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">@sydneyami &nearr;</a>
+          <a id="hostsLbSimoneBtn" href="https://letterboxd.com/Sisiapple/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">@Sisiapple &nearr;</a>
+        </div>
+      </div>
+      <div id="hostReviewsGrid" class="host-reviews-grid"></div>
+    </section>
+
+    <!-- Past Movie Club Picks (auto-populated as debriefs go live) -->
+    <section id="pastClubSection" class="hosts-section hidden">
+      <div class="section-row">
+        <div>
+          <div class="eyebrow">Archive</div>
+          <h3>Past Movie Club Picks</h3>
+        </div>
+      </div>
+      <div id="pastClubGrid" class="host-reviews-grid"></div>
+    </section>
+
+    <!-- Community Screening Room -->
+    <section class="community-grid">
+      <div class="community-main">
+        <!-- Submit Rating / Review / Recommendation -->
+        <div class="card composer-card" id="composerCard">
+          <div class="composer-head">
+            <div>
+              <div class="eyebrow">Add Your Entry</div>
+              <h3>Post a Rating, Review, or Recommendation</h3>
+            </div>
+            <div class="mode-toggle" id="composerModeToggle">
+              <button type="button" class="mode-btn active" data-mode="manual">Write a Review</button>
+              <button type="button" class="mode-btn" data-mode="letterboxd">Import From Letterboxd</button>
+            </div>
+          </div>
+
+          <form id="followerForm">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="fName">Your Name or @handle</label>
+                <input id="fName" class="input" type="text" required placeholder="e.g., Maya or @maya" />
+              </div>
+              <div class="form-group">
+                <label for="fFilm">Film Title</label>
+                <input id="fFilm" class="input" type="text" required placeholder="e.g., Before Sunset" />
+              </div>
+              <div class="form-group">
+                <label for="fYear">Year</label>
+                <input id="fYear" class="input" type="text" placeholder="2004" maxlength="4" />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Your Rating: <strong id="fRatingVal">4.0 / 5</strong></label>
+                <div class="star-picker" id="fStarPicker" aria-label="Select star rating"></div>
+              </div>
+              <div class="form-group">
+                <label for="fType">Entry Type</label>
+                <select id="fType" class="input">
+                  <option value="Review">Review</option>
+                  <option value="Rec for Sydney & Simone">Rec for Sydney &amp; Simone</option>
+                  <option value="Movie Club Debrief">Movie Club Debrief</option>
+                  <option value="Hot Take">Hot Take</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fTag">Vibe / Lens (optional)</label>
+                <select id="fTag" class="input">
+                  <option value="">None</option>
+                  <option value="Psychology">Psychology</option>
+                  <option value="Cinematography">Cinematography</option>
+                  <option value="Comfort Watch">Comfort Watch</option>
+                  <option value="Underrated">Underrated</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fLbUser">Your Letterboxd username (optional — links your profile)</label>
+              <input id="fLbUser" class="input" type="text" placeholder="e.g., maya_films" />
+            </div>
+
+            <div class="form-group">
+              <label for="fText">Your Thoughts or Why We Should Watch It</label>
+              <textarea id="fText" class="input textarea" rows="3" required placeholder="Share your spoiler-free take, favorite scene, or why Row G needs to cover this next..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Post to Film Club</button>
+          </form>
+
+          <!-- Mode 2: Import directly from Letterboxd -->
+          <div id="followerLbPanel" class="hidden">
+            <p class="small muted" style="margin-bottom:12px;">
+              Link your Letterboxd username to pull in your recent diary reviews automatically — or upload <code>diary.csv</code> / <code>reviews.csv</code> from your Letterboxd export.
+            </p>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="fLbName">Your Name</label>
+                <input id="fLbName" class="input" type="text" placeholder="e.g., Maya" />
+              </div>
+              <div class="form-group">
+                <label for="fLbHandle">Letterboxd Username or boxd.it Link</label>
+                <input id="fLbHandle" class="input" type="text" placeholder="e.g., sydneyami or https://boxd.it/..." />
+              </div>
+            </div>
+            <div class="lb-import-actions">
+              <button type="button" id="fLbSyncBtn" class="btn btn-primary btn-sm">Sync Latest Reviews</button>
+              <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                <input id="fLbCsvInput" type="file" accept=".csv" hidden />
+                <span>Or Upload Letterboxd CSV</span>
+              </label>
+            </div>
+            <p id="fLbStatusMsg" class="small muted" style="margin-top:10px;"></p>
+            <div id="fLbPreviewWrap" class="hidden" style="margin-top:12px;">
+              <div id="fLbPreviewList" class="lb-preview-list"></div>
+              <button type="button" id="fLbImportBtn" class="btn btn-primary btn-sm" style="margin-top:10px;">Import Selected to Film Club</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Community Feed -->
+        <div class="feed-section">
+          <div class="feed-toolbar">
+            <div class="chip-row" id="feedFilters">
+              <button type="button" class="chip-btn active" data-type="all">All</button>
+              <button type="button" class="chip-btn" data-type="Review">Reviews</button>
+              <button type="button" class="chip-btn" data-type="Rec for Sydney & Simone">Recs</button>
+              <button type="button" class="chip-btn" data-type="Movie Club Debrief">Debriefs</button>
+              <button type="button" class="chip-btn" data-type="Hot Take">Hot Takes</button>
+            </div>
+            <div class="toolbar-right">
+              <input id="feedSearch" class="input input-sm" type="text" placeholder="Search films or reviews..." />
+              <select id="feedSort" class="input input-sm">
+                <option value="newest">Newest</option>
+                <option value="rating">Highest Rated</option>
+                <option value="cosigns">Most Co-Signed</option>
+              </select>
+            </div>
+          </div>
+          <div id="communityFeed" class="feed-list"></div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Top Rated & Recent Recs -->
+      <aside class="community-sidebar">
+        <div class="card">
+          <div class="eyebrow">Leaderboard</div>
+          <h3 style="margin-bottom:12px;">Community Top Rated</h3>
+          <div id="topRatedList" class="side-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Watchlist Queue</div>
+          <h3 style="margin-bottom:12px;">Recs for Sydney &amp; Simone</h3>
+          <div id="recentRecsList" class="side-list"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="pub-footer">
+    <span>Row G Film Club &middot; Hosted by Sydney &amp; Simone Griffin</span>
+    <span class="muted">Community Movie Diary</span>
+  </footer>
+
+  <div id="pubToast" class="pub-toast hidden" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="club.js"></script>
+</body>
+</html>
